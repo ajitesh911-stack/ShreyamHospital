@@ -13,6 +13,9 @@ const HOSPITAL = {
 
 const MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HOSPITAL.mapQuery)}`
 const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(HOSPITAL.mapQuery)}&z=16&output=embed`
+// Google Place ID of the "SHRAYAM Hospital" listing; opens the write-a-review dialog
+const GOOGLE_PLACE_ID = 'ChIJifDSXAAbDDkRQMPOxpYVugE'
+const REVIEW_LINK = `https://search.google.com/local/writereview?placeid=${GOOGLE_PLACE_ID}`
 
 const YEAR = new Date().getFullYear()
 
@@ -38,6 +41,14 @@ function MapIcon() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+    </svg>
+  )
+}
+
+function StarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
     </svg>
   )
 }
@@ -91,6 +102,9 @@ export default function App() {
                 </a>
                 <a className="btn btn-outline btn-lg" href={MAP_LINK} target="_blank" rel="noopener noreferrer">
                   <MapIcon /> मैप पर देखें
+                </a>
+                <a className="btn btn-review btn-lg" href={REVIEW_LINK} target="_blank" rel="noopener noreferrer">
+                  <StarIcon /> रिव्यू दें
                 </a>
               </div>
             </div>
@@ -172,6 +186,9 @@ export default function App() {
               <a className="btn btn-primary map-btn" href={MAP_LINK} target="_blank" rel="noopener noreferrer">
                 <MapIcon /> गूगल मैप में खोलें / रास्ता देखें
               </a>
+              <a className="btn btn-review map-btn" href={REVIEW_LINK} target="_blank" rel="noopener noreferrer">
+                <StarIcon /> गूगल पर अपना रिव्यू दें
+              </a>
             </div>
           </div>
         </section>
@@ -193,6 +210,9 @@ export default function App() {
         </a>
         <a href={MAP_LINK} target="_blank" rel="noopener noreferrer" className="mobile-bar-map">
           <MapIcon /> मैप
+        </a>
+        <a href={REVIEW_LINK} target="_blank" rel="noopener noreferrer" className="mobile-bar-review">
+          <StarIcon /> रिव्यू
         </a>
       </div>
     </>
