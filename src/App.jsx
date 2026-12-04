@@ -115,7 +115,7 @@ export default function App() {
               <p className="doctor-degree">
                 एम.बी.बी.एस., डी.सी.एच.
                 <br />
-                बाल रोग में फेलोशिप (एफ.आई.पी.)
+                एफ.आई.पी.(यू.के.)
               </p>
               <p className="doctor-role">बाल रोग विशेषज्ञ</p>
               <p className="doctor-role-en">(कंसल्टेंट पीडियाट्रिशियन)</p>
